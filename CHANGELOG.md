@@ -1,5 +1,16 @@
 # Privacy Notification Plugin - Change Log
 
+## 6.0 (Dec 2026)
+
+- Upgraded for Elgg 6.x compatibility; requires DataTables API 6.x.
+- Security: the admin user lists are now restricted to admins.
+- Security: acceptance can only be changed by admins and the user themselves; a valid invite link can only accept.
+- Security: invite links are signed by the plugin instead of using Elgg invite codes. Invite links sent with earlier versions no longer work.
+- Converted the JavaScript to an ES module.
+- Fixed searching in the admin user lists.
+- Fixed the redirect to the privacy notification after login.
+- Fixed the privacy notification page being displayed without the site layout, which left the accept button disabled.
+
 ## 5.9 (Jan 2025)
 
 - Use the externalpages privacy text if the custom privacy text has not be set.

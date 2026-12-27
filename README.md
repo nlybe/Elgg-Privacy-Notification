@@ -1,7 +1,7 @@
 Privacy Notification
 ====================
 
-![Elgg 5.1](https://img.shields.io/badge/Elgg-5.1-orange.svg?style=flat-square)
+![Elgg 6.x](https://img.shields.io/badge/Elgg-6.x-orange.svg?style=flat-square)
 
 Display privacy notification for community members. Useful for General Data Protection Regulation (GDPR) compliance.
 

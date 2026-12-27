@@ -6,7 +6,7 @@
 
 use PrivacyNotification\PrivacyNotificationOptions;
 
-elgg_require_js('privacy_notification/privacy_notification');
+elgg_import_esm('privacy_notification/privacy_notification');
 
 // do nothing if privacy notification hasn't been set
 if (!PrivacyNotificationOptions::privacyNotificationIsSet()) {
@@ -39,6 +39,7 @@ echo elgg_view('privacy_notification/acceptance/extend', $vars);
 <div class="elgg-foot">
 <?php
     echo elgg_view('input/hidden', array('name' => 'user_guid', 'value' => $user->getGUID()));
+    echo elgg_view('input/hidden', array('name' => 'pn_token', 'value' => elgg_extract('pn_token', $vars)));
     $btn = elgg_view_field([
         '#type' => 'submit',
         'id' => 'privacy_terms_btn',

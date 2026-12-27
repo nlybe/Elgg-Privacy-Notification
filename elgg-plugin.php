@@ -12,10 +12,10 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Privacy Notification',
-		'version' => '5.9',
+		'version' => '6.0',
 		'dependencies' => [
 			'datatables_api' => [
-				'version' => '>5',
+				'version' => '>=6.0',
 			]
 		],
 	],
@@ -27,6 +27,9 @@ return [
         'default:privacy_notification:users' => [
             'path' => '/privacy_notification/users/{type?}',
             'resource' => 'privacy_notification/users',
+            'middleware' => [
+                \Elgg\Router\Middleware\AdminGatekeeper::class,
+            ],
         ],
         'default:privacy_notification' => [
             'path' => '/privacy_notification/{index?}',

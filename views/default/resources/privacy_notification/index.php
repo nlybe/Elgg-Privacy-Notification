@@ -9,15 +9,16 @@ use PrivacyNotification\PrivacyNotificationOptions;
 if (!elgg_is_logged_in()) {
     
     $user_guid = get_input('user_guid');
-    $invitecode = get_input('invitecode');
+    $token = get_input('pn_token');
 
     $user = get_entity($user_guid?$user_guid:0);
     if (PrivacyNotificationOptions::privacyNotificationIsSet() && PrivacyNotificationOptions::hasAcceptPN($user)) {
         pn_forward(elgg_get_site_url());
     }
 
-    if ($user && elgg_validate_invite_code($user->username, $invitecode)) {
+    if ($user instanceof \ElggUser && PrivacyNotificationOptions::isValidInviteToken($user, $token)) {
         $vars['user_guid'] = $user_guid;
+        $vars['pn_token'] = $token;
         $content = elgg_view_form('privacy_notification/acceptance', [], $vars);
     } else {
         // just show the privacy notifications
@@ -34,19 +35,19 @@ else {
     pn_forward(elgg_get_site_url());
 }
 
-$simple_view = get_input('s');
-
-if (!$simple_view || !empty($simple_view)) {
+// only the content is needed when loaded in the lightbox of the registration form
+if (get_input('s')) {
     echo $content;
     return;
 }
 
-$params = [
-    'title' => elgg_echo('privacy_notification:index:title'),
+$title = elgg_echo('privacy_notification:index:title');
+
+$body = elgg_view_layout('default', [
+    'title' => $title,
     'content' => $content,
     'filter' => false,
-    'class' => 'elgg-river-layout',
-];
+    'sidebar' => false,
+]);
 
-$body = elgg_view_layout('privacy', $params);
-echo elgg_view_page("", $body);
+echo elgg_view_page($title, $body);

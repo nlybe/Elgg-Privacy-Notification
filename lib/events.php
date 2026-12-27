@@ -18,9 +18,9 @@
  */
 function privacy_notification_acceptance_check(\Elgg\Event $event) {
     $return = $event->getValue();
-    $user = $event->getEntityParam();
+    $user = $event->getUserParam();
 
-    if (!$user || PrivacyNotificationOptions::hasAcceptPN($user)) {
+    if (!$user || !PrivacyNotificationOptions::privacyNotificationIsSet() || PrivacyNotificationOptions::hasAcceptPN($user)) {
         return $return;
     }
     $return = elgg_normalize_url('privacy_notification');
@@ -81,7 +81,7 @@ function privacy_notification_accept_on_registration(\Elgg\Event $event) {
     if (($user instanceof \ElggUser) && $acceptance == 'yes') {    
         $user->pn_acceptance = time();
         
-        $user->pn_ip = filter_var( _elgg_services()->request->getClientIp(), FILTER_SANITIZE_STRING);
+        $user->pn_ip = (string) filter_var(_elgg_services()->request->getClientIp(), FILTER_VALIDATE_IP);
         $ua = PrivacyNotificationOptions::getBrowser();
         $user->pn_browser = $ua['name']." ".$ua['version']." (".$ua['platform'].")";
         $user->save();

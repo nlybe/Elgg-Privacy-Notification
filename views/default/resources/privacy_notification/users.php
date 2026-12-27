@@ -29,7 +29,7 @@ else {
 }
 
 if ($search && !empty($search['value'])) {
-    $query = sanitise_string($search['value']);
+    $query = (string) $search['value']; // escaped by the QueryBuilder parameters
 
     $options["wheres"] = [
         function(\Elgg\Database\QueryBuilder $qb, $alias) use ($query, $type) {

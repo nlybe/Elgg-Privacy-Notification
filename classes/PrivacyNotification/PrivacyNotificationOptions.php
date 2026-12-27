@@ -215,7 +215,29 @@ class PrivacyNotificationOptions {
     }  
     
     /**
-     * Get invite url based on site url invite code
+     * Get the token of a user's invite link. It is signed for this purpose only,
+     * so codes issued elsewhere, e.g. by friend invitations, are not accepted.
+     * 
+     * @param \ElggUser $user
+     * @return string
+     */
+    Public Static function getInviteToken(\ElggUser $user) {
+        return elgg_build_hmac([self::PLUGIN_ID, 'invite', (int) $user->guid, $user->username])->getToken();
+    }
+
+    /**
+     * Check the token of an invite link
+     * 
+     * @param \ElggUser $user
+     * @param string    $token
+     * @return boolean
+     */
+    Public Static function isValidInviteToken(\ElggUser $user, $token) {
+        return is_string($token) && hash_equals(self::getInviteToken($user), $token);
+    }
+
+    /**
+     * Get invite url based on site url and a signed token
      * 
      * @param type $user
      * @return type
@@ -226,7 +248,7 @@ class PrivacyNotificationOptions {
         if ($user instanceof \ElggUser) {
             $elements = array(
                 'user_guid' => $user->getGUID(),
-                'invitecode' => elgg_generate_invite_code($user->username),
+                'pn_token' => self::getInviteToken($user),
             );
             
             $url = elgg_normalize_url("privacy_notification/index");
