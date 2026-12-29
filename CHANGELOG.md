@@ -1,6 +1,6 @@
 # Privacy Notification Plugin - Change Log
 
-## 6.0 (Dec 2026)
+## 6.10 (Dec 2026)
 
 - Upgraded for Elgg 6.x compatibility; requires DataTables API 6.x.
 - Security: the admin user lists are now restricted to admins.
