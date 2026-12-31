@@ -1,5 +1,10 @@
 # Privacy Notification Plugin - Change Log
 
+## 7.11 (Dec 2026)
+
+- Upgraded for Elgg 7.x compatibility (requires PHP 8.3); Elgg 6.x is no longer supported
+- The privacy page text is read from the new external pages of Elgg 7
+
 ## 6.10 (Dec 2026)
 
 - Upgraded for Elgg 6.x compatibility; requires DataTables API 6.x.

@@ -76,7 +76,8 @@ class PrivacyNotificationOptions {
     Public Static function getPrivacyObject() {
         $objects = elgg_get_entities([
             'type' => 'object',
-            'subtype' => 'privacy',
+            'subtype' => \ElggExternalPage::SUBTYPE,
+            'metadata_name_value_pairs' => ['title' => 'privacy'],
             'limit' => 1,
         ]);        
         $object = $objects ? $objects[0] : null;

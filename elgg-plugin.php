@@ -12,10 +12,10 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Privacy Notification',
-		'version' => '6.10',
+		'version' => '7.11',
 		'dependencies' => [
 			'datatables_api' => [
-				'version' => '>=6.0',
+				'version' => '>=7.0',
 			]
 		],
 	],
